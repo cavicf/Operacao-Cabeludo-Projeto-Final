@@ -24,11 +24,13 @@ public class Professor : MonoBehaviour
     [SerializeField] float esperaDepoisExplosao = 1.2f;
     
     [SerializeField] PhaseController gerenciadorFases;
+    
+    [SerializeField] AudioClip[] sonsTiro;
 
     // sprites do professor, do careca (0) ate o cabelo maximo (20)
     [SerializeField] Sprite[] calveludo;
     int nivelCabelo;
-
+    
     // quantos pontos sao necessarios para subir um nivel de cabelo
     public const int PontosPorNivelPadrao = 5;
     public int PontosPorNivel { get; set; } = PontosPorNivelPadrao;
@@ -209,6 +211,12 @@ public class Professor : MonoBehaviour
 
         tempoUltimoAtaque = Time.time;
         Instantiate(minoxidilPrefab, transform.position + new Vector3(0.6f, 0, 0), Quaternion.identity);
+        
+        if (sonsTiro != null && sonsTiro.Length > 0)
+        {
+            int indice = Random.Range(0, sonsTiro.Length);
+            audioSource.PlayOneShot(sonsTiro[indice]);
+        }
     }
 
     // depois da explicacao dos inimigos, o professor e o proximo par de maquinas

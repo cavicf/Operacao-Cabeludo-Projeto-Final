@@ -87,7 +87,7 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: b687a3ed9100fa34c8482c2bfb967265, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 02e9f9bc81f77c2c5a8b38761e8bde02, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -172,6 +172,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b30d869f7ee3a5eca7223b476081f68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HairClipperController
+  maquinaCima: {fileID: 0}
+  maquinaBaixo: {fileID: 0}
+  zonaPonto: {fileID: 0}
+  periodoMovimento: 2
 --- !u!114 &3771655944447802391
 MonoBehaviour:
   m_ObjectHideFlags: 0

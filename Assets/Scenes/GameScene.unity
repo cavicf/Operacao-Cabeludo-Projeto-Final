@@ -481,6 +481,9 @@ MonoBehaviour:
   explosaoCabecaPrefab: {fileID: 3086937923840432923, guid: 454692f9d9f3d5b4eb9c7cd2ee5b05d8, type: 3}
   esperaDepoisExplosao: 1.2
   gerenciadorFases: {fileID: 1380988860}
+  sonsTiro:
+  - {fileID: 8300000, guid: 8c2fb436b67b5509aa907361b692fb64, type: 3}
+  - {fileID: 8300000, guid: 6ce4e5a79004d874b896b59ea71f0165, type: 3}
   calveludo:
   - {fileID: 21300000, guid: 23e745ea7e26937c8b43bdf93309de30, type: 3}
   - {fileID: 21300000, guid: 29bd54e07eea76207a62d54471a4e5b2, type: 3}
@@ -1786,8 +1789,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>Peruca:</b> aguenta 1 batida em m\xE1quina ou 2 inimigos (at\xE9 10
-    segundos)."
+  m_text: "<b>Turbante:</b> aguenta 1 batida em m\xE1quina ou 2 inimigos (at\xE9
+    10 segundos)."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1853,7 +1856,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -15.874756, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -4150,7 +4153,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b687a3ed9100fa34c8482c2bfb967265, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 02e9f9bc81f77c2c5a8b38761e8bde02, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
