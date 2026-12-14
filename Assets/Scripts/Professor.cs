@@ -24,11 +24,13 @@ public class Professor : MonoBehaviour
     [SerializeField] float esperaDepoisExplosao = 1.2f;
     
     [SerializeField] PhaseController gerenciadorFases;
+    
+    [SerializeField] AudioClip[] sonsTiro;
 
     // sprites do professor, do careca (0) ate o cabelo maximo (20)
     [SerializeField] Sprite[] calveludo;
     int nivelCabelo;
-
+    
     // quantos pontos sao necessarios para subir um nivel de cabelo
     public const int PontosPorNivelPadrao = 5;
     public int PontosPorNivel { get; set; } = PontosPorNivelPadrao;
@@ -37,12 +39,18 @@ public class Professor : MonoBehaviour
     // (contador separado para funcionar mesmo quando ganha mais de 1 ponto por vez)
     int contadorNivel;
 
+    // usado pelo HUD para mostrar quantos pontos faltam para o proximo nivel de cabelo
+    public int ContadorNivel => contadorNivel;
+
     // quantos pontos o professor ganha ao passar por um par de maquinas
     public int MultiplicadorPontos { get; set; } = 1;
 
     // power-up ativo no momento (padrao Strategy) e o tempo que falta para acabar
     IPowerUp powerUpAtual;
     float tempoPowerUp;
+
+    // quanto tempo falta para o power-up atual acabar (0 se nao tem nenhum)
+    public float TempoRestantePowerUp => powerUpAtual == null ? 0 : tempoPowerUp;
 
     // efeito visual do power-up (bolhas, brilho, peruca) preso no professor
     GameObject efeitoAtual;
@@ -209,6 +217,12 @@ public class Professor : MonoBehaviour
 
         tempoUltimoAtaque = Time.time;
         Instantiate(minoxidilPrefab, transform.position + new Vector3(0.6f, 0, 0), Quaternion.identity);
+        
+        if (sonsTiro != null && sonsTiro.Length > 0)
+        {
+            int indice = Random.Range(0, sonsTiro.Length);
+            audioSource.PlayOneShot(sonsTiro[indice]);
+        }
     }
 
     // depois da explicacao dos inimigos, o professor e o proximo par de maquinas
